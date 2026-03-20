@@ -382,3 +382,18 @@ body {
   }
 }
 
+
+
+/* Dedicated Skills section */
+#skills .mini-card {
+  max-width: 100%;
+}
+
+#skills .progress {
+  height: 0.8rem;
+  border-radius: 999px;
+}
+
+#skills .progress-bar {
+  border-radius: 999px;
+}
