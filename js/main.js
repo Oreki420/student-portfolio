@@ -120,3 +120,118 @@ document.querySelectorAll('.conveyor-row').forEach((row) => {
 
   row.dataset.cloned = 'true';
 });
+
+document.querySelectorAll('.conveyor').forEach((conveyor) => {
+  const row = conveyor.querySelector('.conveyor-row');
+  if (!row) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gapValue = parseFloat(getComputedStyle(row).gap) || 0;
+
+  if (row.dataset.prepared !== 'true') {
+    const originalItems = [...row.children];
+    const originalWidth = originalItems.reduce((total, item) => {
+      return total + item.getBoundingClientRect().width;
+    }, 0) + (gapValue * Math.max(originalItems.length - 1, 0));
+
+    // Distance from the start of group 1 to the start of group 2
+    const loopPoint = originalWidth + gapValue;
+
+    // Clone enough copies so the conveyor has plenty of overflow on wide screens
+    for (let copyIndex = 0; copyIndex < 4; copyIndex += 1) {
+      originalItems.forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+
+        clone.querySelectorAll('a, button, input, textarea, select').forEach((el) => {
+          el.tabIndex = -1;
+        });
+
+        row.appendChild(clone);
+      });
+    }
+
+    row.dataset.loopPoint = String(loopPoint);
+    row.dataset.prepared = 'true';
+  }
+
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let autoScrollPaused = false;
+  const speed = 0.45;
+  const getLoopPoint = () => parseFloat(row.dataset.loopPoint || '0');
+
+  const normalizeScroll = () => {
+    const loopPoint = getLoopPoint();
+    if (!loopPoint) return;
+
+    if (conveyor.scrollLeft >= loopPoint) {
+      conveyor.scrollLeft -= loopPoint;
+    } else if (conveyor.scrollLeft < 0) {
+      conveyor.scrollLeft += loopPoint;
+    }
+  };
+
+  const autoScroll = () => {
+    if (!autoScrollPaused && !isDragging && !prefersReducedMotion) {
+      conveyor.scrollLeft += speed;
+      normalizeScroll();
+    }
+    requestAnimationFrame(autoScroll);
+  };
+
+  const pointerDown = (clientX) => {
+    isDragging = true;
+    autoScrollPaused = true;
+    conveyor.classList.add('is-dragging');
+    startX = clientX;
+    startScrollLeft = conveyor.scrollLeft;
+  };
+
+  const pointerMove = (clientX) => {
+    if (!isDragging) return;
+    const walk = clientX - startX;
+    conveyor.scrollLeft = startScrollLeft - walk;
+    normalizeScroll();
+  };
+
+  const pointerUp = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    conveyor.classList.remove('is-dragging');
+    setTimeout(() => {
+      autoScrollPaused = false;
+    }, 350);
+  };
+
+  conveyor.addEventListener('mousedown', (event) => {
+    event.preventDefault();
+    pointerDown(event.pageX);
+  });
+
+  window.addEventListener('mousemove', (event) => {
+    if (!isDragging) return;
+    event.preventDefault();
+    pointerMove(event.pageX);
+  });
+
+  window.addEventListener('mouseup', pointerUp);
+
+  conveyor.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1) return;
+    pointerDown(event.touches[0].pageX);
+  }, { passive: true });
+
+  conveyor.addEventListener('touchmove', (event) => {
+    if (!isDragging || event.touches.length !== 1) return;
+    pointerMove(event.touches[0].pageX);
+  }, { passive: true });
+
+  conveyor.addEventListener('touchend', pointerUp);
+  conveyor.addEventListener('touchcancel', pointerUp);
+
+  if (!prefersReducedMotion) {
+    requestAnimationFrame(autoScroll);
+  }
+});

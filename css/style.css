@@ -310,13 +310,49 @@ body {
   background: rgba(255, 255, 255, 0.12);
 }
 
+
+}
+
+}
+
+
+
+/* Dedicated Skills section */
+#skills .mini-card {
+  max-width: 100%;
+}
+
+#skills .progress {
+  height: 0.8rem;
+  border-radius: 999px;
+}
+
+#skills .progress-bar {
+  border-radius: 999px;
+}
+
+
 .conveyor {
   --gap: 1.5rem;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   position: relative;
   padding-block: 0.35rem;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-y;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.conveyor::-webkit-scrollbar {
+  display: none;
+}
+
+.conveyor.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .conveyor-row {
@@ -324,7 +360,6 @@ body {
   flex-wrap: nowrap;
   gap: var(--gap);
   width: max-content;
-  animation: conveyor-left 18s linear infinite;
   will-change: transform;
 }
 
@@ -334,25 +369,6 @@ body {
 
 .conveyor-edu-only .mini-card {
   height: 100%;
-}
-
-.conveyor:hover .conveyor-row {
-  animation-play-state: paused;
-}
-
-@keyframes conveyor-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - (var(--gap) / 2)));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .conveyor-row {
-    animation: none;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -366,20 +382,3 @@ body {
   }
 }
 
-#works .conveyor-row > .col {
-  flex: 0 0 360px !important;
-  width: 360px !important;
-  max-width: 360px !important;
-  padding: 0;
-}
-
-#works .card {
-  width: 100%;
-}
-
-#works .card-img-top {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-}
