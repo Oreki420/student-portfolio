@@ -24,22 +24,32 @@ if (themeToggle) {
   });
 }
 
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
+const sections = [...document.querySelectorAll('section[id]')];
+const navLinks = [...document.querySelectorAll('.nav-link')];
 
-if (sections.length && navLinks.length) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
-        });
-      }
-    });
-  }, { threshold: 0.4 });
+function updateActiveNav() {
+  const navbar = document.querySelector('.navbar');
+  const navOffset = (navbar ? navbar.offsetHeight : 0) + 120;
 
-  sections.forEach((section) => observer.observe(section));
+  let currentSectionId = sections[0]?.id || '';
+
+  sections.forEach((section) => {
+    if (window.scrollY + navOffset >= section.offsetTop) {
+      currentSectionId = section.id;
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.toggle(
+      'active',
+      link.getAttribute('href') === `#${currentSectionId}`
+    );
+  });
 }
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('load', updateActiveNav);
+window.addEventListener('resize', updateActiveNav);
 
 const clockTime = document.getElementById('clockTime');
 const clockDate = document.getElementById('clockDate');
