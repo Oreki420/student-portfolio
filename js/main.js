@@ -107,13 +107,11 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
   if (!row || row.dataset.initialized === 'true') return;
 
   const originalItems = [...row.children];
-  const pxPerSecond = 32;
+  const speed = 0.35;
   let isDragging = false;
   let startX = 0;
   let startScrollLeft = 0;
   let autoScrollPaused = false;
-  let lastTimestamp = null;
-  let virtualScrollLeft = conveyor.scrollLeft;
 
   const disableInteractiveChildren = (node) => {
     node.querySelectorAll('a, button, input, textarea, select').forEach((el) => {
@@ -121,6 +119,7 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
     });
   };
 
+  // Make enough copies for a seamless infinite loop
   for (let copyIndex = 0; copyIndex < 6; copyIndex += 1) {
     originalItems.forEach((item) => {
       const clone = item.cloneNode(true);
@@ -146,10 +145,6 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
     return width + gap;
   };
 
-  const syncScroll = () => {
-    conveyor.scrollLeft = virtualScrollLeft;
-  };
-
   const normalizeScroll = () => {
     const loopPoint = getLoopPoint();
     if (!loopPoint) return;
@@ -165,16 +160,9 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
     syncScroll();
   };
 
-  const autoScroll = (timestamp) => {
-    if (lastTimestamp === null) {
-      lastTimestamp = timestamp;
-    }
-
-    const delta = timestamp - lastTimestamp;
-    lastTimestamp = timestamp;
-
+  const autoScroll = () => {
     if (!autoScrollPaused && !isDragging) {
-      virtualScrollLeft += (pxPerSecond * delta) / 1000;
+      conveyor.scrollLeft += speed;
       normalizeScroll();
     }
 
@@ -183,7 +171,7 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
 
   const pointerDown = (clientX) => {
     isDragging = true;
-    autoScrollPaused = true;
+    autoScrollPaused = true
     conveyor.classList.add('is-dragging');
     startX = clientX;
     startScrollLeft = virtualScrollLeft;
@@ -202,7 +190,6 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
     conveyor.classList.remove('is-dragging');
     setTimeout(() => {
       autoScrollPaused = false;
-      lastTimestamp = null;
     }, 250);
   };
 
