@@ -339,7 +339,6 @@ body {
   flex-wrap: nowrap;
   gap: var(--gap);
   width: max-content;
-  will-change: scroll-position;
 }
 
 .conveyor-special-card {
@@ -360,12 +359,6 @@ body {
     flex-basis: 280px;
   }
 }
-
-.conveyor-special-card {
-    flex-basis: 280px;
-  }
-
-
 
 
 /* Dedicated Skills section */

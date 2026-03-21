@@ -583,23 +583,27 @@
             <h2 class="text-center mb-2">Get in Touch</h2>
             <p class="text-center text-body-secondary mb-5">I’m open to collaborations, feedback, and future portfolio improvements.</p>
 
-            <form id="contact-form" novalidate>
+            <form id="contact-form" action="https://formsubmit.co/58dd7653ea9a0f13f4b1949ba6078b28" method="POST">
+              <input type="hidden" name="_subject" value="New Message from Student Portfolio">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off">
+
               <div class="mb-3">
                 <label for="contactName" class="form-label fw-medium">Name</label>
-                <input type="text" class="form-control" id="contactName" placeholder="Your full name" required>
+                <input type="text" class="form-control" id="contactName" name="name" placeholder="Your full name" required>
               </div>
               <div class="mb-3">
                 <label for="contactEmail" class="form-label fw-medium">Email</label>
-                <input type="email" class="form-control" id="contactEmail" placeholder="your@email.com" required>
+                <input type="email" class="form-control" id="contactEmail" name="email" placeholder="your@email.com" required>
               </div>
               <div class="mb-4">
                 <label for="contactMessage" class="form-label fw-medium">Message</label>
-                <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your message here..." required></textarea>
+                <textarea class="form-control" id="contactMessage" name="message" rows="5" placeholder="Your message here..." required></textarea>
               </div>
               <button type="submit" class="btn btn-primary w-100 py-2">Send Message</button>
             </form>
 
-            <p id="formStatus" class="text-center text-body-secondary small mt-3 mb-0" aria-live="polite"></p>
+            <p id="formStatus" class="text-center text-body-secondary small mt-3 mb-0" aria-live="polite">On the first submission, FormSubmit may send an activation email to confirm the form.</p>
 
             <div class="d-flex justify-content-center flex-wrap gap-4 mt-5">
               <a href="https://github.com/oreki420" class="text-body-secondary text-decoration-none fw-medium" target="_blank" rel="noopener noreferrer">GitHub</a>
