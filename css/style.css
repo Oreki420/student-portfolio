@@ -311,27 +311,6 @@ body {
 }
 
 
-}
-
-}
-
-
-
-/* Dedicated Skills section */
-#skills .mini-card {
-  max-width: 100%;
-}
-
-#skills .progress {
-  height: 0.8rem;
-  border-radius: 999px;
-}
-
-#skills .progress-bar {
-  border-radius: 999px;
-}
-
-
 .conveyor {
   --gap: 1.5rem;
   overflow-x: auto;
@@ -360,7 +339,7 @@ body {
   flex-wrap: nowrap;
   gap: var(--gap);
   width: max-content;
-  will-change: transform;
+  will-change: scroll-position;
 }
 
 .conveyor-special-card {
@@ -378,6 +357,11 @@ body {
   }
 
   .conveyor-special-card {
+    flex-basis: 280px;
+  }
+}
+
+.conveyor-special-card {
     flex-basis: 280px;
   }
 }
