@@ -102,82 +102,82 @@ if (contactForm && formStatus) {
   });
 }
 
-document.querySelectorAll('.conveyor-row').forEach((row) => {
-  if (row.dataset.cloned === 'true') return;
-
-  const items = [...row.children];
-
-  items.forEach((item) => {
-    const clone = item.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-
-    clone.querySelectorAll('a, button, input, textarea, select').forEach((el) => {
-      el.tabIndex = -1;
-    });
-
-    row.appendChild(clone);
-  });
-
-  row.dataset.cloned = 'true';
-});
-
 document.querySelectorAll('.conveyor').forEach((conveyor) => {
   const row = conveyor.querySelector('.conveyor-row');
-  if (!row) return;
+  if (!row || row.dataset.initialized === 'true') return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gapValue = parseFloat(getComputedStyle(row).gap) || 0;
-
-  if (row.dataset.prepared !== 'true') {
-    const originalItems = [...row.children];
-    const originalWidth = originalItems.reduce((total, item) => {
-      return total + item.getBoundingClientRect().width;
-    }, 0) + (gapValue * Math.max(originalItems.length - 1, 0));
-
-    // Distance from the start of group 1 to the start of group 2
-    const loopPoint = originalWidth + gapValue;
-
-    // Clone enough copies so the conveyor has plenty of overflow on wide screens
-    for (let copyIndex = 0; copyIndex < 4; copyIndex += 1) {
-      originalItems.forEach((item) => {
-        const clone = item.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-
-        clone.querySelectorAll('a, button, input, textarea, select').forEach((el) => {
-          el.tabIndex = -1;
-        });
-
-        row.appendChild(clone);
-      });
-    }
-
-    row.dataset.loopPoint = String(loopPoint);
-    row.dataset.prepared = 'true';
-  }
-
+  const originalItems = [...row.children];
+  const pxPerSecond = 32;
   let isDragging = false;
   let startX = 0;
   let startScrollLeft = 0;
   let autoScrollPaused = false;
-  const speed = 0.45;
-  const getLoopPoint = () => parseFloat(row.dataset.loopPoint || '0');
+  let lastTimestamp = null;
+  let virtualScrollLeft = conveyor.scrollLeft;
+
+  const disableInteractiveChildren = (node) => {
+    node.querySelectorAll('a, button, input, textarea, select').forEach((el) => {
+      el.tabIndex = -1;
+    });
+  };
+
+  for (let copyIndex = 0; copyIndex < 6; copyIndex += 1) {
+    originalItems.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      disableInteractiveChildren(clone);
+      row.appendChild(clone);
+    });
+  }
+
+  const getGap = () => parseFloat(getComputedStyle(row).gap) || 0;
+
+  const getLoopPoint = () => {
+    const gap = getGap();
+    let width = 0;
+
+    originalItems.forEach((item, index) => {
+      width += item.getBoundingClientRect().width;
+      if (index < originalItems.length - 1) {
+        width += gap;
+      }
+    });
+
+    return width + gap;
+  };
+
+  const syncScroll = () => {
+    conveyor.scrollLeft = virtualScrollLeft;
+  };
 
   const normalizeScroll = () => {
     const loopPoint = getLoopPoint();
     if (!loopPoint) return;
 
-    if (conveyor.scrollLeft >= loopPoint) {
-      conveyor.scrollLeft -= loopPoint;
-    } else if (conveyor.scrollLeft < 0) {
-      conveyor.scrollLeft += loopPoint;
+    while (virtualScrollLeft >= loopPoint) {
+      virtualScrollLeft -= loopPoint;
     }
+
+    while (virtualScrollLeft < 0) {
+      virtualScrollLeft += loopPoint;
+    }
+
+    syncScroll();
   };
 
-  const autoScroll = () => {
-    if (!autoScrollPaused && !isDragging && !prefersReducedMotion) {
-      conveyor.scrollLeft += speed;
+  const autoScroll = (timestamp) => {
+    if (lastTimestamp === null) {
+      lastTimestamp = timestamp;
+    }
+
+    const delta = timestamp - lastTimestamp;
+    lastTimestamp = timestamp;
+
+    if (!autoScrollPaused && !isDragging) {
+      virtualScrollLeft += (pxPerSecond * delta) / 1000;
       normalizeScroll();
     }
+
     requestAnimationFrame(autoScroll);
   };
 
@@ -186,13 +186,13 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
     autoScrollPaused = true;
     conveyor.classList.add('is-dragging');
     startX = clientX;
-    startScrollLeft = conveyor.scrollLeft;
+    startScrollLeft = virtualScrollLeft;
   };
 
   const pointerMove = (clientX) => {
     if (!isDragging) return;
     const walk = clientX - startX;
-    conveyor.scrollLeft = startScrollLeft - walk;
+    virtualScrollLeft = startScrollLeft - walk;
     normalizeScroll();
   };
 
@@ -202,7 +202,8 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
     conveyor.classList.remove('is-dragging');
     setTimeout(() => {
       autoScrollPaused = false;
-    }, 350);
+      lastTimestamp = null;
+    }, 250);
   };
 
   conveyor.addEventListener('mousedown', (event) => {
@@ -231,7 +232,6 @@ document.querySelectorAll('.conveyor').forEach((conveyor) => {
   conveyor.addEventListener('touchend', pointerUp);
   conveyor.addEventListener('touchcancel', pointerUp);
 
-  if (!prefersReducedMotion) {
-    requestAnimationFrame(autoScroll);
-  }
+  row.dataset.initialized = 'true';
+  requestAnimationFrame(autoScroll);
 });

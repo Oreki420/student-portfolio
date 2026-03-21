@@ -311,12 +311,6 @@ body {
 }
 
 
-}
-
-}
-
-
-
 /* Dedicated Skills section */
 #skills .mini-card {
   max-width: 100%;
@@ -360,7 +354,6 @@ body {
   flex-wrap: nowrap;
   gap: var(--gap);
   width: max-content;
-  will-change: transform;
 }
 
 .conveyor-special-card {
@@ -383,8 +376,8 @@ body {
 }
 
 
-
 /* Dedicated Skills section */
+
 #skills .mini-card {
   max-width: 100%;
 }
