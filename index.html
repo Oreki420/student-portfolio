@@ -3,166 +3,223 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of James Earl Cugal, a student building responsive web experiences with HTML, CSS, JavaScript, and Bootstrap 5.">
-  <title>James Earl Cugal | Student Portfolio</title>
+  <meta name="description" content="Career e-portfolio of James Earl Cugal, a Computer Engineering student at De La Salle University building front-end sites, data systems, and embedded/PCB projects.">
+  <title>James Earl Cugal | Career e-Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#navbarMain" data-bs-offset="90" tabindex="0">
+<body data-bs-spy="scroll" data-bs-target="#navbarMain" data-bs-offset="120" tabindex="0">
 
-  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#hero">Earl.dev</a>
+  <div class="floating-nav-wrap">
+    <nav class="navbar navbar-expand-lg floating-nav">
+      <div class="container-fluid px-2">
+        <a class="navbar-brand floating-nav-brand" href="#hero">James Cugal</a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
 
-      <div class="collapse navbar-collapse" id="navbarMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#works">Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#references">References</a></li>
-          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
-          <li class="nav-item"><a class="btn btn-primary btn-sm ms-lg-2 px-3" href="#contact">Contact</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <button id="theme-toggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle dark mode">Dark Mode</button>
-          </li>
-        </ul>
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-1 gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#works">Work</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+            <li class="nav-item"><a class="btn-nav-cta ms-lg-2" href="#contact">Let's Talk</a></li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <button id="theme-toggle" class="btn-nav-theme" type="button" aria-label="Toggle dark mode">Dark Mode</button>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <main id="main-content">
-    <section id="hero" class="d-flex align-items-center justify-content-center min-vh-100 text-white">
-      <div class="container text-center">
-        <p class="text-uppercase fw-semibold hero-eyebrow mb-2 opacity-75">Bootstrap 5 Portfolio Lab</p>
-        <h1 class="display-2 fw-bold mb-3">James Earl Cugal</h1>
-        <p class="lead fs-3 mb-4 opacity-90">Student web developer building clean, responsive, and interactive portfolio experiences.</p>
-        <p class="hero-copy mx-auto mb-3">Welcome to my portfolio website.</p>
-        <p class="hero-copy mx-auto mb-5">This version merges my earlier portfolio pages into one Bootstrap 5 site, so sections like About, Works, Experience, Education, References, and Resume now live in a single smoother layout.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
-          <a href="#works" class="btn btn-primary btn-lg px-5">View My Work</a>
-          <a href="#resume" class="btn btn-outline-light btn-lg px-5">Open Resume</a>
-        </div>
-
-        <div class="clock-card mx-auto" aria-label="Live digital clock widget">
-          <div class="clock-time" id="clockTime">00:00:00</div>
-          <div class="clock-date" id="clockDate">Loading date...</div>
-          <div class="clock-greet" id="clockGreet">Hello there.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="portfolio-section bg-body-tertiary">
+    <section id="hero" class="intro-section nav-target">
+      <div class="hero-shape shape-square d-none d-md-block"></div>
+      <div class="hero-shape shape-ring d-none d-md-block"></div>
       <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-12 col-md-4 text-center">
-            <img src="assets/images/avatar.jpg" alt="Profile photo of James Earl Cugal" class="img-fluid rounded-circle shadow profile-avatar">
+        <div class="intro-grid">
+          <div class="intro-hero-block">
+            <h1 class="hero-eyebrow-huge mb-4">Computer<br>Engineering<br>Student</h1>
+            <div class="hero-meta-row">
+              <span class="corner-label">&copy; 2026 James Cugal</span>
+              <span class="corner-label">/Building Since 2024</span>
+            </div>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#contact" class="btn btn-primary btn-lg px-4">Get In Touch</a>
+              <a href="assets/files/James_Earl_Cugal_Resume.docx" class="btn btn-outline-primary btn-lg px-4" download>Download Resume</a>
+            </div>
           </div>
 
-          <div class="col-12 col-md-8">
-            <h2 class="mb-4">About Me</h2>
-            <p class="lead">Hi! My name is <strong>James Earl Cugal</strong>.</p>
-            <p>I enjoy playing gacha games such as <strong>Wuthering Waves</strong> and <strong>Arknights: Endfield</strong>. I also like anime and manga.</p>
-            <p class="text-body-secondary mb-4">I kept the personal details from my earlier portfolio and blended them into this Bootstrap version so the site still feels like my own instead of a template wearing a name tag.</p>
-            <div class="row g-3 mt-2">
-              <div class="col-12 col-sm-6">
-                <div class="mini-card h-100">
-                  <h3 class="h5 mb-3">Interests</h3>
-                  <div class="d-flex flex-wrap gap-2">
-                    <span class="badge text-bg-primary">Gacha Games</span>
-                    <span class="badge text-bg-primary">Wuthering Waves</span>
-                    <span class="badge text-bg-primary">Arknights: Endfield</span>
-                    <span class="badge text-bg-secondary">Anime</span>
-                    <span class="badge text-bg-secondary">Manga</span>
-                  </div>
-                </div>
+          <div class="intro-photo-col">
+            <div class="intro-photo-sticky">
+              <img src="assets/images/profile.jpg" alt="Photo of James Earl Cugal" class="hero-photo">
+            </div>
+          </div>
+
+          <div id="about" class="intro-bio-block nav-target">
+            <h2 class="bio-heading mb-5">Hey!</h2>
+            <div class="row g-5">
+              <div class="col-12 col-lg-6">
+                <p class="fw-semibold fs-5">I'm James, a Computer Engineering student based in Quezon City, Philippines, currently working toward my degree at De La Salle University.</p>
               </div>
-              <div class="col-12 col-sm-6">
-                <div class="mini-card h-100">
-                  <h3 class="h5 mb-3">Web Focus</h3>
-                  <div class="d-flex flex-wrap gap-2">
-                    <span class="badge bg-info-subtle text-info-emphasis">Bootstrap 5</span>
-                    <span class="badge bg-success-subtle text-success-emphasis">Responsive Layouts</span>
-                    <span class="badge bg-warning-subtle text-warning-emphasis">Custom CSS</span>
-                    <span class="badge bg-danger-subtle text-danger-emphasis">JavaScript</span>
-                  </div>
-                </div>
+              <div class="col-12 col-lg-6">
+                <p class="fs-5 text-body-secondary">I'm an analytical builder with a hands-on background in front-end coding, data handling, circuit prototyping, and PCB preparation.</p>
+                <p class="fs-5 text-body-secondary mb-4">I've built responsive sites, interactive interfaces, and a POS application with Supabase-backed records &mdash; and I enjoy documenting technical work, testing digital workflows, and improving prototypes through structured troubleshooting.</p>
+                <a href="#works" class="arrow-link">See My Work <span class="arrow-badge"><i class="bi bi-arrow-up-right"></i></span></a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-5">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="mini-card h-100">
+              <p class="section-kicker mb-2">Currently</p>
+              <h3 class="h6 mb-1">BS Computer Engineering</h3>
+              <p class="text-body-secondary small mb-0">De La Salle University &middot; 2022 &ndash; 2027</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="mini-card h-100">
+              <p class="section-kicker mb-2">Based In</p>
+              <h3 class="h6 mb-1">Quezon City, Philippines</h3>
+              <p class="text-body-secondary small mb-0">Open to remote &amp; on-site work</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="mini-card h-100">
+              <p class="section-kicker mb-2">Languages</p>
+              <h3 class="h6 mb-1">3 spoken</h3>
+              <p class="text-body-secondary small mb-0">Chinese Mandarin, English, Filipino</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="mini-card h-100">
+              <p class="section-kicker mb-2">Focus</p>
+              <h3 class="h6 mb-1">Software &amp; Hardware</h3>
+              <p class="text-body-secondary small mb-0">Web builds, PCB &amp; circuit work</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="works" class="portfolio-section">
+    <div class="marquee py-3">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="marquee-item">HTML</span>
+        <span class="marquee-item">CSS</span>
+        <span class="marquee-item">JavaScript</span>
+        <span class="marquee-item">Bootstrap 5</span>
+        <span class="marquee-item">Supabase</span>
+        <span class="marquee-item">Vercel</span>
+        <span class="marquee-item">Autodesk EAGLE</span>
+        <span class="marquee-item">AutoCAD</span>
+        <span class="marquee-item">Vivado</span>
+      </div>
+    </div>
+
+    <section class="statement-section py-5">
+      <div class="container py-4">
+        <p class="statement-text mb-0" id="statementText">From circuit to code. Clean, functional builds that move from prototype to production, driven by curiosity, structured systems, and hands-on engineering.</p>
+      </div>
+    </section>
+
+    <section id="services" class="portfolio-section bg-body-tertiary nav-target">
       <div class="container">
-        <h2 class="text-center mb-2">Works</h2>
-        <p class="text-center text-body-secondary mb-5">
-          These cards combine the old Works page and the newer Bootstrap lab portfolio pieces.
-        </p>
+        <h2 class="mega-heading mb-5">Services</h2>
 
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="service-row">
+          <span class="service-row-title">Front-End Development</span>
+          <span class="service-row-tags"><span>UI Dev</span><span>Responsive Layouts</span><span>Dark Mode</span></span>
+        </div>
+        <div class="service-row">
+          <span class="service-row-title">Embedded Systems &amp; Hardware</span>
+          <span class="service-row-tags"><span>PCB Layout</span><span>Circuit Design</span><span>Robotics</span></span>
+        </div>
+        <div class="service-row">
+          <span class="service-row-title">Data &amp; Systems</span>
+          <span class="service-row-tags"><span>Supabase</span><span>POS Systems</span><span>Database Design</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="portfolio-section nav-target">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+          <h2 class="mega-heading mb-0">Featured<br>Projects</h2>
+          <a href="https://github.com/oreki420" class="arrow-link" target="_blank" rel="noopener noreferrer">View All Work <span class="arrow-badge"><i class="bi bi-arrow-up-right"></i></span></a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-4">
           <div class="col">
-            <article class="card h-100 shadow-sm border-0">
-              <img src="assets/images/project1.png" class="card-img-top" alt="Preview of portfolio redesign project" loading="lazy" width="400" height="225">
-              <div class="card-body d-flex flex-column">
-                <h3 class="card-title h5">Portfolio Redesign</h3>
-                <p class="card-text text-body-secondary flex-grow-1">
-                  I consolidated the previous multi-page site into one responsive Bootstrap portfolio with clearer navigation, smoother hierarchy, and sections for all the pages from the earlier version.
-                </p>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                  <span class="badge bg-primary-subtle text-primary-emphasis">Bootstrap 5</span>
-                  <span class="badge bg-secondary-subtle text-secondary-emphasis">Responsive Design</span>
-                  <span class="badge bg-success-subtle text-success-emphasis">HTML</span>
+            <article class="project-card">
+              <div class="project-cover grad-4"></div>
+              <div class="project-body">
+                <h3 class="project-title">Aemeath &mdash; Showcase</h3>
+                <p class="project-subtitle">Personal Project</p>
+                <div class="project-tags">
+                  <span class="tag-pill neutral">Vercel</span>
+                  <span class="tag-pill neutral">Supabase</span>
                 </div>
-                <a href="#resume" class="btn btn-primary btn-sm mt-auto">See Full Portfolio</a>
+                <p class="text-body-secondary flex-grow-1">An interactive character showcase built in my spare time, with slide controls, a video player, and background audio.</p>
+                <a href="https://fltsnflf-xm5q.vercel.app" class="btn btn-primary btn-sm mt-auto align-self-start" target="_blank" rel="noopener noreferrer">View Live Site</a>
               </div>
             </article>
           </div>
 
           <div class="col">
-            <article class="card h-100 shadow-sm border-0">
-              <img src="assets/images/project2.png" class="card-img-top" alt="Preview of interactive portfolio features project" loading="lazy" width="400" height="225">
-              <div class="card-body d-flex flex-column">
-                <h3 class="card-title h5">Interactive Portfolio Features</h3>
-                <p class="card-text text-body-secondary flex-grow-1">
-                  This build preserves the spirit of my earlier portfolio by keeping the live clock, theme toggle idea, and contact-driven layout while translating them into cleaner Bootstrap components.
-                </p>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                  <span class="badge bg-info-subtle text-info-emphasis">Live Clock</span>
-                  <span class="badge bg-warning-subtle text-warning-emphasis">Theme Toggle</span>
-                  <span class="badge bg-danger-subtle text-danger-emphasis">Forms</span>
+            <article class="project-card">
+              <div class="project-cover grad-1"></div>
+              <div class="project-body">
+                <h3 class="project-title">Portfolio Site Builds</h3>
+                <p class="project-subtitle">Front-End</p>
+                <div class="project-tags">
+                  <span class="tag-pill neutral">Bootstrap 5</span>
+                  <span class="tag-pill neutral">JavaScript</span>
                 </div>
-                <a href="#contact" class="btn btn-outline-primary btn-sm mt-auto">Jump to Contact</a>
+                <p class="text-body-secondary flex-grow-1">Responsive personal site builds with dark mode, a live clock, form validation, slide and media controls, and touch navigation.</p>
+                <a href="#hero" class="btn btn-outline-primary btn-sm mt-auto align-self-start">You're Looking At It</a>
               </div>
             </article>
           </div>
 
           <div class="col">
-            <article class="card h-100 shadow-sm border-0">
-              <img src="assets/images/project3.png" class="card-img-top" alt="Preview of community contributor project" loading="lazy" width="400" height="225">
-              <div class="card-body d-flex flex-column">
-                <h3 class="card-title h5">Community Contributor – Wuthering Waves</h3>
-                <ul class="card-text text-body-secondary ps-3 flex-grow-1 mb-3">
-                  <li>Shared gameplay tips and strategies.</li>
-                  <li>Provided feedback on combat mechanics.</li>
-                </ul>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                  <span class="badge bg-primary-subtle text-primary-emphasis">Community</span>
-                  <span class="badge bg-secondary-subtle text-secondary-emphasis">Writing</span>
-                  <span class="badge bg-success-subtle text-success-emphasis">Feedback</span>
+            <article class="project-card">
+              <div class="project-cover grad-2"></div>
+              <div class="project-body">
+                <h3 class="project-title">POS Application</h3>
+                <p class="project-subtitle">Academic Project &middot; 2025</p>
+                <div class="project-tags">
+                  <span class="tag-pill neutral">Database</span>
                 </div>
-                <a href="#experience" class="btn btn-primary btn-sm mt-auto">See Experience</a>
+                <p class="text-body-secondary flex-grow-1">A point-of-sale application for product records and transaction handling, with structured item data and interface screens for faster product management.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="project-card">
+              <div class="project-cover grad-3"></div>
+              <div class="project-body">
+                <h3 class="project-title">Circuit &amp; PCB Builds</h3>
+                <p class="project-subtitle">Academic Project &middot; 2024 &ndash; 2025</p>
+                <div class="project-tags">
+                  <span class="tag-pill neutral">EAGLE</span>
+                  <span class="tag-pill neutral">AutoCAD</span>
+                </div>
+                <p class="text-body-secondary flex-grow-1">Electronic circuits for coursework, with PCB layouts designed in Autodesk EAGLE and produced through manual etching.</p>
               </div>
             </article>
           </div>
@@ -170,243 +227,179 @@
       </div>
     </section>
 
-    <section id="experience" class="portfolio-section bg-body-tertiary">
+    <section id="experience" class="portfolio-section bg-body-tertiary nav-target">
       <div class="container">
-        <h2 class="text-center mb-5">Experience</h2>
+        <h2 class="mega-heading mb-5">Experience</h2>
         <div class="timeline mx-auto">
           <article class="timeline-item mini-card">
-            <p class="timeline-label">Previous Portfolio Section</p>
-            <h3 class="h5">Wuthering Waves Player &amp; Contributor</h3>
+            <p class="timeline-label">2026</p>
+            <h3 class="h5">Front-End Site Developer &mdash; Personal Website Builds</h3>
             <ul class="mb-0 text-body-secondary">
-              <li>Explored open-world combat systems.</li>
-              <li>Tested character combinations.</li>
-              <li>Helped new players.</li>
+              <li>Built responsive pages with clear sections, mobile-friendly layouts, and simple navigation.</li>
+              <li>Added dark mode, a live clock, form validation, slide controls, media controls, and touch navigation.</li>
+              <li>Connected hosted media through Supabase and published site builds through Vercel.</li>
+              <li>Tested links, buttons, forms, media playback, and screen response across user actions.</li>
             </ul>
           </article>
 
           <article class="timeline-item mini-card">
-            <p class="timeline-label">Current Lab Build</p>
-            <h3 class="h5">Student Portfolio Developer</h3>
+            <p class="timeline-label">2025</p>
+            <h3 class="h5">POS Application Developer &mdash; Academic System Build</h3>
             <ul class="mb-0 text-body-secondary">
-              <li>Reviewed exported starter files and removed unnecessary structure.</li>
-              <li>Rebuilt the page using Bootstrap 5 CDN, custom CSS, and JavaScript.</li>
-              <li>Merged the old portfolio’s separate pages into one cohesive responsive website.</li>
+              <li>Created a point-of-sale application for product records and transaction handling.</li>
+              <li>Structured item data, interface screens, and basic workflows for faster product management.</li>
+              <li>Applied database management and troubleshooting to improve record handling and system flow.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item mini-card">
+            <p class="timeline-label">2024 &ndash; 2025</p>
+            <h3 class="h5">Circuit and PCB Developer &mdash; Academic Builds</h3>
+            <ul class="mb-0 text-body-secondary">
+              <li>Created electronic circuits for coursework, prototypes, and engineering activities.</li>
+              <li>Designed PCB layouts in Autodesk EAGLE and produced boards through manual etching.</li>
+              <li>Used Autodesk AutoCAD and Vivado for technical drawing, design tasks, and logic activities.</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="education" class="portfolio-section">
+    <section id="education" class="portfolio-section nav-target">
       <div class="container">
-        <h2 class="text-center mb-2">Education</h2>
-        <p class="text-center text-body-secondary mb-5">
-          This section now combines the education page content from the previous portfolio and the educational background listed in the old resume.
-        </p>
+        <h2 class="mega-heading mb-5">Education</h2>
 
-        <!-- NORMAL education cards -->
         <div class="row g-4 mb-4">
           <div class="col-12 col-md-6">
             <div class="mini-card h-100">
-              <p class="section-kicker">S.Y. 2022 - PRESENT</p>
+              <p class="section-kicker">S.Y. 2022 &ndash; 2027 (Expected)</p>
               <h3 class="h5">De La Salle University</h3>
               <p class="mb-1">College Undergraduate</p>
               <p class="mb-2">Bachelor of Science in Computer Engineering</p>
-              <p class="text-body-secondary mb-0">2401 Taft Ave, Malate, Manila, 1004 Metro Manila</p>
+              <p class="text-body-secondary mb-0">Coursework: web development, database management, circuit design, robotics, embedded systems, and technical problem-solving.</p>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <div class="mini-card h-100">
-              <p class="section-kicker">S.Y. 2020 - 2022</p>
-              <h3 class="h5">Philippine Cultural College – Caloocan Campus</h3>
-              <p class="mb-2">Senior High School Graduate</p>
+              <p class="section-kicker">S.Y. 2020 &ndash; 2022</p>
+              <h3 class="h5">Philippine Cultural College &ndash; Caloocan Campus</h3>
+              <p class="mb-2">Senior High School Diploma</p>
               <p class="mb-2">Science, Technology, Engineering and Mathematics (STEM) Strand</p>
-              <p class="text-body-secondary mb-0">175 8th Ave. Ext., East Grace Park, Caloocan City</p>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="mini-card h-100">
-              <p class="section-kicker">S.Y. 2016 - 2020</p>
-              <h3 class="h5">Philippine Cultural College – Caloocan Campus</h3>
-              <p class="mb-2">Junior High School Graduate</p>
-              <p class="text-body-secondary mb-0">175 8th Ave. Ext., East Grace Park, Caloocan City</p>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="mini-card h-100">
-              <p class="section-kicker">S.Y. 2012 - 2016</p>
-              <h3 class="h5">Philippine Cultural College – Caloocan Campus</h3>
-              <p class="mb-2">Elementary Graduate</p>
-              <p class="text-body-secondary mb-0">175 8th Ave. Ext., East Grace Park, Caloocan City</p>
+              <p class="text-body-secondary mb-0">Completed STEM coursework with technical and analytical training.</p>
             </div>
           </div>
         </div>
 
-        <!-- ONLY THESE 2 move -->
-        <div class="conveyor conveyor-edu-only">
-          <div class="conveyor-row conveyor-row-edu-only">
-            <div class="conveyor-special-card">
-              <div class="mini-card h-100">
-                <h3 class="h5">Black Shores</h3>
-                <p><i>Field Training &amp; Tactical Studies</i></p>
-                <ul class="mb-0 text-body-secondary ps-3">
-                  <li>Studied combat fundamentals and survival techniques.</li>
-                  <li>Learned coordination and quick decision-making during missions.</li>
-                  <li>Practiced analyzing threats and adapting to changing conditions.</li>
-                </ul>
-              </div>
+        <div class="mini-card">
+          <p class="section-kicker mb-3">Activities &amp; Achievements</p>
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <p class="fw-semibold mb-1">Robotics Club</p>
+              <p class="text-body-secondary small mb-0">Philippine Cultural College, S.Y. 2018 &ndash; 2020</p>
             </div>
-
-            <div class="conveyor-special-card">
-              <div class="mini-card h-100">
-                <h3 class="h5">Startorch Academy</h3>
-                <p><i>Academic &amp; Technical Studies</i></p>
-                <ul class="mb-0 text-body-secondary ps-3">
-                  <li>Focused on research fundamentals and structured problem-solving.</li>
-                  <li>Learned strategic planning and documentation skills.</li>
-                  <li>Applied theory to practical scenarios beyond the city.</li>
-                </ul>
-              </div>
+            <div class="col-12 col-md-4">
+              <p class="fw-semibold mb-1">Class Leadership</p>
+              <p class="text-body-secondary small mb-0">English Class Secretary, President, and Batch Captain</p>
+            </div>
+            <div class="col-12 col-md-4">
+              <p class="fw-semibold mb-1">Internet &amp; Web Page Design</p>
+              <p class="text-body-secondary small mb-0">Recognition received, S.Y. 2015 &ndash; 2016</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    
-    <section id="skills" class="portfolio-section bg-body-tertiary">
+    <section id="skills" class="portfolio-section bg-body-tertiary nav-target">
       <div class="container">
-        <h2 class="text-center mb-2">Skills</h2>
-        <p class="text-center text-body-secondary mb-5">A dedicated overview of my technical and academic strengths, including a computer engineering skill area from my previous resume content.</p>
+        <h2 class="mega-heading mb-5">Skills</h2>
 
-        <div class="row g-4 justify-content-center">
-          <div class="col-12 col-lg-8">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4">
             <div class="mini-card h-100">
-              <div class="row g-4">
-                <div class="col-12 col-md-6">
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-semibold">Languages</span>
-                      <span class="text-body-secondary">90%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="Languages skill level" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar" style="width: 90%"></div>
-                    </div>
-                  </div>
-
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-semibold">MS Office</span>
-                      <span class="text-body-secondary">85%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="MS Office skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar" style="width: 85%"></div>
-                    </div>
-                  </div>
-
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-semibold">Google Suite</span>
-                      <span class="text-body-secondary">85%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="Google Suite skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar" style="width: 85%"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-semibold">Video Editing</span>
-                      <span class="text-body-secondary">75%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="Video Editing skill level" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar bg-secondary" style="width: 75%"></div>
-                    </div>
-                  </div>
-
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-semibold">Robotics</span>
-                      <span class="text-body-secondary">70%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="Robotics skill level" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar bg-secondary" style="width: 70%"></div>
-                    </div>
-                  </div>
-
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-semibold">Embedded Systems</span>
-                      <span class="text-body-secondary">80%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="Embedded Systems skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar bg-secondary" style="width: 80%"></div>
-                    </div>
-                  </div>
-                </div>
+              <p class="skill-group-title">Programming</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag-pill">HTML</span>
+                <span class="tag-pill">CSS</span>
+                <span class="tag-pill">JavaScript</span>
+                <span class="tag-pill">Bootstrap 5</span>
               </div>
-
-              <p class="text-body-secondary mb-0 mt-2">These six progress bars are presented in a dedicated Skills section to match the lab checklist and better separate them from the Resume area.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="mini-card h-100">
+              <p class="skill-group-title">Platforms</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag-pill">VS Code</span>
+                <span class="tag-pill">Supabase</span>
+                <span class="tag-pill">Vercel</span>
+                <span class="tag-pill">Google Workspace</span>
+                <span class="tag-pill">Microsoft Office</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="mini-card h-100">
+              <p class="skill-group-title">Systems</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag-pill">Database Management</span>
+                <span class="tag-pill">POS Records</span>
+                <span class="tag-pill">UI/UX Testing</span>
+                <span class="tag-pill">Navigation Testing</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="mini-card h-100">
+              <p class="skill-group-title">Hardware</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag-pill">Circuit Design</span>
+                <span class="tag-pill">PCB Layout</span>
+                <span class="tag-pill">PCB Etching</span>
+                <span class="tag-pill">Robotics</span>
+                <span class="tag-pill">Embedded Systems</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="mini-card h-100">
+              <p class="skill-group-title">Design Tools</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag-pill">Vivado</span>
+                <span class="tag-pill">Autodesk AutoCAD</span>
+                <span class="tag-pill">Autodesk EAGLE</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="mini-card h-100">
+              <p class="skill-group-title">Languages</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag-pill">Chinese Mandarin</span>
+                <span class="tag-pill">English</span>
+                <span class="tag-pill">Filipino</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-
-    <section id="references" class="portfolio-section bg-body-tertiary">
-      <div class="container">
-        <h2 class="text-center mb-2">References</h2>
-        <p class="text-center text-body-secondary mb-5">This table was brought over from the previous portfolio website and restyled in Bootstrap.</p>
-        <div class="table-responsive">
-          <table class="table table-bordered table-hover align-middle shadow-sm rounded overflow-hidden reference-table">
-            <thead class="table-dark">
-              <tr>
-                <th>Name</th>
-                <th>Relationship</th>
-                <th>Contact</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Jiyan</td>
-                <td>Community Leader</td>
-                <td>jiyan@wutheringwaves.example</td>
-              </tr>
-              <tr>
-                <td>Yinlin</td>
-                <td>Senior Mentor</td>
-                <td>yinlin@wutheringwaves.example</td>
-              </tr>
-              <tr>
-                <td>Calcharo</td>
-                <td>Gameplay Advisor</td>
-                <td>calcharo@wutheringwaves.example</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="resume" class="portfolio-section">
+    <section id="resume" class="portfolio-section nav-target">
       <div class="container">
         <div class="text-center mb-5">
-          <h2 class="mb-2">Resume</h2>
-          <p class="text-body-secondary">A fuller Bootstrap adaptation of the previous portfolio’s resume page, with the missing details restored.</p>
+          <p class="eyebrow mb-2">Resume</p>
+          <h2 class="mb-3">A closer look at my background</h2>
+          <a href="assets/files/James_Earl_Cugal_Resume.docx" class="btn btn-primary" download>Download Full Resume</a>
         </div>
 
         <div class="resume-shell shadow-lg">
           <div class="row g-0">
-            <div class="col-12 col-lg-4 resume-sidebar text-white">
+            <div class="col-12 col-lg-4 resume-sidebar">
               <div class="p-4 p-lg-5 h-100">
                 <div class="text-center mb-4">
-                  <img src="assets/images/profile.jpg" alt="Profile photo of James Earl Cugal" class="resume-photo img-fluid rounded-circle shadow mb-3">
+                  <img src="assets/images/avatar.jpg" alt="Photo of James Earl Cugal" class="resume-photo img-fluid shadow mb-3">
                   <h3 class="h4 mb-1">JAMES EARL CUGAL</h3>
                   <p class="mb-0 opacity-75">Computer Engineering Undergraduate</p>
                 </div>
@@ -414,67 +407,27 @@
                 <div class="resume-block">
                   <h4 class="resume-title">Contact</h4>
                   <ul class="list-unstyled small opacity-90 mb-0">
-                    <li class="mb-2">Lahai-Roi City</li>
-                    <li class="mb-2">0471 011 1111</li>
-                    <li>mf_luder@xfiles.com</li>
+                    <li class="mb-2">Quezon City, Philippines</li>
+                    <li class="mb-2">0905 440 1793</li>
+                    <li>jamescugal98@gmail.com</li>
                   </ul>
-                </div>
-
-                <div class="resume-block">
-                  <h4 class="resume-title">Skills</h4>
-                  <div class="resume-skill-list">
-                    <div class="resume-skill-item">
-                      <div class="d-flex justify-content-between small mb-1"><span>Languages</span><span>90%</span></div>
-                      <div class="progress resume-progress"><div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    </div>
-                    <div class="resume-skill-item">
-                      <div class="d-flex justify-content-between small mb-1"><span>MS Office</span><span>85%</span></div>
-                      <div class="progress resume-progress"><div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    </div>
-                    <div class="resume-skill-item">
-                      <div class="d-flex justify-content-between small mb-1"><span>Google Suite</span><span>85%</span></div>
-                      <div class="progress resume-progress"><div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    </div>
-                    <div class="resume-skill-item">
-                      <div class="d-flex justify-content-between small mb-1"><span>Video Editing</span><span>75%</span></div>
-                      <div class="progress resume-progress"><div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    </div>
-                    <div class="resume-skill-item">
-                      <div class="d-flex justify-content-between small mb-1"><span>Robotics</span><span>70%</span></div>
-                      <div class="progress resume-progress"><div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    </div>
-                    <div class="resume-skill-item">
-                      <div class="d-flex justify-content-between small mb-1"><span>Embedded Systems</span><span>80%</span></div>
-                      <div class="progress resume-progress"><div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div></div>
-                    </div>
-                  </div>
                 </div>
 
                 <div class="resume-block">
                   <h4 class="resume-title">Skills Summary</h4>
                   <ul class="small opacity-90 mb-0 ps-3">
-                    <li>Fluent in English, Chinese, Bisaya, and Filipino</li>
-                    <li>Proficient with Microsoft Word, Microsoft Excel, Microsoft Powerpoint, Google Docs, Google Sheets, Google Slides, Filmora, Adobe After Effects, Abilix Krypton, and Lego Mindstorms, and Embedded Systems</li>
-                    <li>Adaptable to any situations</li>
-                    <li>Works well with a variety of team members and has a great leadership ability</li>
+                    <li>Fluent in Chinese Mandarin, English, and Filipino</li>
+                    <li>Front-end coding, data handling, circuit prototyping, and PCB preparation</li>
+                    <li>Documents technical work and tests digital workflows methodically</li>
+                    <li>Structured troubleshooting for both software and hardware prototypes</li>
                   </ul>
                 </div>
 
                 <div class="resume-block mb-0">
                   <h4 class="resume-title">Social</h4>
                   <div class="resume-social-grid">
-                    <div class="resume-social-card">
-                      <h5 class="h6 mb-1">Facebook</h5>
-                      <p class="small mb-0 opacity-90">https://facebook.com/foxmulder</p>
-                    </div>
-                    <div class="resume-social-card">
-                      <h5 class="h6 mb-1">Twitter / X</h5>
-                      <p class="small mb-0 opacity-90">https://x.com/mf_luder</p>
-                    </div>
-                    <div class="resume-social-card">
-                      <h5 class="h6 mb-1">LinkedIn</h5>
-                      <p class="small mb-0 opacity-90">https://linkedin.com/in/foxmulder</p>
-                    </div>
+                    <a href="https://github.com/oreki420" class="resume-social-link" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                    <a href="https://www.linkedin.com/in/james-earl-cugal-a4b644401/" class="resume-social-link" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
                   </div>
                 </div>
               </div>
@@ -483,40 +436,24 @@
             <div class="col-12 col-lg-8 bg-body">
               <div class="p-4 p-lg-5">
                 <div class="resume-block">
-                  <h4 class="resume-title-dark">About Me</h4>
-                  <p class="mb-0 text-body-secondary">I aim to use my expertise to benefit society and the company, continuously develop my skills, and apply my abilities, interests, and sense of duty in service to others.</p>
+                  <h4 class="resume-title-dark">Professional Profile</h4>
+                  <p class="mb-0 text-body-secondary">Analytical Computer Engineering student at De La Salle University with hands-on background in front-end coding, data handling, circuit prototyping, and PCB preparation. Built responsive sites, interactive interfaces, and a POS application with Supabase-backed records. Skilled in documenting technical work, testing digital workflows, and improving software or hardware prototypes through structured troubleshooting.</p>
                 </div>
 
                 <div class="resume-block">
-                  <h4 class="resume-title-dark">Awards &amp; Achievements</h4>
+                  <h4 class="resume-title-dark">Work Experience</h4>
                   <div class="resume-list">
                     <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Excellence in Academic (3rd Section Honor)</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2023 - 2026 • Philippine Cultural College - Caloocan Campus</p>
+                      <p class="fw-semibold mb-1">Front-End Site Developer &mdash; Personal Website Builds</p>
+                      <p class="small text-body-secondary mb-0">2026 &middot; Built responsive pages, dark mode, live clock, form validation, and media controls; deployed via Vercel with Supabase-hosted media.</p>
                     </div>
                     <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Excellence in Conduct (2nd Place)</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2023 - 2026 • Philippine Cultural College - Caloocan Campus</p>
+                      <p class="fw-semibold mb-1">POS Application Developer &mdash; Academic System Build</p>
+                      <p class="small text-body-secondary mb-0">2025 &middot; Built a point-of-sale application for product records and transaction handling.</p>
                     </div>
                     <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Poetry Writing Contest Champion</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2023 - 2026 • Philippine Cultural College - Caloocan Campus</p>
-                    </div>
-                    <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Vocabulary Wizard Challenge (3rd Place)</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2023 - 2026 • Philippine Cultural College - Caloocan Campus</p>
-                    </div>
-                    <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Pagsasaling Wika</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2017 - 2018 • Philippine Cultural College - Caloocan Campus</p>
-                    </div>
-                    <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Excellence in Academic (3rd Section Honor)</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2016 - 2017 • Philippine Cultural College - Caloocan Campus</p>
-                    </div>
-                    <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Internet and Web Page Design</p>
-                      <p class="small text-body-secondary mb-0">S.Y. 2015 - 2016 • Philippine Cultural College - Caloocan Campus</p>
+                      <p class="fw-semibold mb-1">Circuit and PCB Developer &mdash; Academic Builds</p>
+                      <p class="small text-body-secondary mb-0">2024 &ndash; 2025 &middot; Designed and etched PCB layouts; used AutoCAD and Vivado for technical drawing and logic work.</p>
                     </div>
                   </div>
                 </div>
@@ -525,46 +462,29 @@
                   <h4 class="resume-title-dark">Educational Background</h4>
                   <div class="resume-list">
                     <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">College Undergraduate</p>
-                      <p class="small text-body-secondary mb-1">S.Y. 2022 - PRESENT • De La Salle University</p>
-                      <p class="small text-body-secondary mb-1">Bachelor of Science in Computer Engineering</p>
-                      <p class="small text-body-secondary mb-0">2401 Taft Ave, Malate, Manila, 1004 Metro Manila</p>
+                      <p class="fw-semibold mb-1">Bachelor of Science in Computer Engineering</p>
+                      <p class="small text-body-secondary mb-0">S.Y. 2022 &ndash; 2027 (Expected) &middot; De La Salle University</p>
                     </div>
                     <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Senior High School Graduate</p>
-                      <p class="small text-body-secondary mb-1">S.Y. 2020 - 2022 • Philippine Cultural College – Caloocan Campus</p>
-                      <p class="small text-body-secondary mb-1">Science, Technology, Engineering and Mathematics (STEM) Strand</p>
-                      <p class="small text-body-secondary mb-0">175 8th Ave. Ext., East Grace Park, Caloocan City</p>
-                    </div>
-                    <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Junior High School Graduate</p>
-                      <p class="small text-body-secondary mb-1">S.Y. 2016 - 2020 • Philippine Cultural College – Caloocan Campus</p>
-                      <p class="small text-body-secondary mb-0">175 8th Ave. Ext., East Grace Park, Caloocan City</p>
-                    </div>
-                    <div class="resume-list-item">
-                      <p class="fw-semibold mb-1">Elementary Graduate</p>
-                      <p class="small text-body-secondary mb-1">S.Y. 2012 - 2016 • Philippine Cultural College – Caloocan Campus</p>
-                      <p class="small text-body-secondary mb-0">175 8th Ave. Ext., East Grace Park, Caloocan City</p>
+                      <p class="fw-semibold mb-1">Senior High School Diploma, STEM Strand</p>
+                      <p class="small text-body-secondary mb-0">S.Y. 2020 &ndash; 2022 &middot; Philippine Cultural College &ndash; Caloocan Campus</p>
                     </div>
                   </div>
                 </div>
 
                 <div class="resume-block mb-0">
-                  <h4 class="resume-title-dark">Leadership &amp; Organizations</h4>
+                  <h4 class="resume-title-dark">Activities &amp; Achievements</h4>
                   <div class="row g-3">
                     <div class="col-12 col-md-6">
                       <div class="mini-card h-100">
-                        <h5 class="h6">Leadership Role</h5>
-                        <p class="small text-body-secondary mb-1">Secretary of the English Class (S.Y. 2016 – 2017)</p>
-                        <p class="small text-body-secondary mb-1">President of the English Class (S.Y. 2017 – 2020)</p>
-                        <p class="small text-body-secondary mb-0">Batch Captain (S.Y. 2018 - 2019)</p>
+                        <h5 class="h6">Leadership</h5>
+                        <p class="small text-body-secondary mb-0">English Class Secretary, English Class President, and Batch Captain, Philippine Cultural College &ndash; Caloocan Campus.</p>
                       </div>
                     </div>
                     <div class="col-12 col-md-6">
                       <div class="mini-card h-100">
-                        <h5 class="h6">Organizations / Teams / Clubs</h5>
-                        <p class="small text-body-secondary mb-1">S.Y. 2018 – 2020: Robotics Club (Philippine Cultural College – Caloocan Campus)</p>
-                        <p class="small text-body-secondary mb-0">S.Y. 2023 – 2026: Table Tennis Club (Philippine Cultural College – Caloocan Campus)</p>
+                        <h5 class="h6">Clubs &amp; Recognition</h5>
+                        <p class="small text-body-secondary mb-0">Robotics Club (S.Y. 2018 &ndash; 2020) and recognition in Internet and Web Page Design (S.Y. 2015 &ndash; 2016).</p>
                       </div>
                     </div>
                   </div>
@@ -576,38 +496,40 @@
       </div>
     </section>
 
-    <section id="contact" class="portfolio-section bg-body-tertiary">
+    <section id="contact" class="portfolio-section nav-target">
       <div class="container">
         <div class="row justify-content-center">
-          <div class="col-12 col-lg-7">
-            <h2 class="text-center mb-2">Get in Touch</h2>
-            <p class="text-center text-body-secondary mb-5">I’m open to collaborations, feedback, and future portfolio improvements.</p>
+          <div class="col-12 col-lg-8">
+            <h2 class="mega-heading mb-2">Let's talk.</h2>
+            <p class="text-body-secondary fs-5 mb-5">Have a project or an opportunity in mind? Fill out the form below and I'll get back to you soon.</p>
 
-            <form id="contact-form" action="https://formsubmit.co/58dd7653ea9a0f13f4b1949ba6078b28" method="POST">
-              <input type="hidden" name="_subject" value="New Message from Student Portfolio">
-              <input type="hidden" name="_template" value="table">
-              <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off">
+            <div class="contact-card">
+              <form id="contact-form" action="https://formsubmit.co/jamescugal98@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New Message from Career e-Portfolio">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off">
 
-              <div class="mb-3">
-                <label for="contactName" class="form-label fw-medium">Name</label>
-                <input type="text" class="form-control" id="contactName" name="name" placeholder="Your full name" required>
-              </div>
-              <div class="mb-3">
-                <label for="contactEmail" class="form-label fw-medium">Email</label>
-                <input type="email" class="form-control" id="contactEmail" name="email" placeholder="your@email.com" required>
-              </div>
-              <div class="mb-4">
-                <label for="contactMessage" class="form-label fw-medium">Message</label>
-                <textarea class="form-control" id="contactMessage" name="message" rows="5" placeholder="Your message here..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary w-100 py-2">Send Message</button>
-            </form>
+                <div class="mb-3">
+                  <label for="contactName" class="form-label fw-medium">Name</label>
+                  <input type="text" class="form-control" id="contactName" name="name" placeholder="Your full name" required>
+                </div>
+                <div class="mb-3">
+                  <label for="contactEmail" class="form-label fw-medium">Email</label>
+                  <input type="email" class="form-control" id="contactEmail" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="mb-4">
+                  <label for="contactMessage" class="form-label fw-medium">Your Project</label>
+                  <textarea class="form-control" id="contactMessage" name="message" rows="5" placeholder="Tell me about it..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">Submit</button>
+              </form>
+              <p id="formStatus" class="text-center small mt-3 mb-0 opacity-75" aria-live="polite">On the first submission, FormSubmit may send an activation email to confirm the form.</p>
+            </div>
 
-            <p id="formStatus" class="text-center text-body-secondary small mt-3 mb-0" aria-live="polite">On the first submission, FormSubmit may send an activation email to confirm the form.</p>
-
-            <div class="d-flex justify-content-center flex-wrap gap-4 mt-5">
-              <a href="https://github.com/oreki420" class="text-body-secondary text-decoration-none fw-medium" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="#hero" class="text-body-secondary text-decoration-none fw-medium">Back to Top</a>
+            <div class="social-icon-row mt-4">
+              <a href="https://github.com/oreki420" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github fs-5"></i></a>
+              <a href="https://www.linkedin.com/in/james-earl-cugal-a4b644401/" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+              <a href="mailto:jamescugal98@gmail.com" class="social-icon-btn" aria-label="Email"><i class="bi bi-envelope fs-5"></i></a>
             </div>
           </div>
         </div>
@@ -615,9 +537,39 @@
     </section>
   </main>
 
-  <footer class="py-4 border-top bg-body">
-    <div class="container text-center text-body-secondary small">
-      Built with Bootstrap 5, custom CSS, and JavaScript. Updated by merging sections from my previous portfolio website into this lab activity.
+  <footer class="footer-band">
+    <div class="container">
+      <h2 class="footer-heading mb-5">Let's build something.</h2>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <p class="footer-label">/Quick Links</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#hero" class="footer-pill-link">Home</a>
+            <a href="#about" class="footer-pill-link">About Me</a>
+            <a href="#services" class="footer-pill-link">Services</a>
+            <a href="#works" class="footer-pill-link">Works</a>
+            <a href="#contact" class="footer-pill-link">Contact</a>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <p class="footer-label">/Contact</p>
+          <p class="mb-1"><a href="mailto:jamescugal98@gmail.com" class="text-decoration-none">jamescugal98@gmail.com</a></p>
+          <p class="mb-0">0905 440 1793</p>
+        </div>
+        <div class="col-12 col-md-4">
+          <p class="footer-label">/Elsewhere</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="https://github.com/oreki420" class="footer-pill-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/james-earl-cugal-a4b644401/" class="footer-pill-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; 2026 James Earl Cugal. Built with Bootstrap 5, custom CSS, and JavaScript.</span>
+        <a href="#hero" class="text-decoration-none" style="color: inherit;">Back to Top</a>
+      </div>
     </div>
   </footer>
 

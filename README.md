@@ -1,19 +1,16 @@
-# Student Portfolio
+# Career e-Portfolio — James Earl Cugal
 
-Bootstrap 5 portfolio website built via CDN for Laboratory Activity 7 (Part II).
+Bootstrap 5 career e-portfolio built via CDN, redesigned after the [Majd portfolio](https://majd-portfolio.framer.website) layout and populated with content from my resume.
 
 ## Included in this version
-- Semantic single-page portfolio layout
-- Navbar, hero, about, projects, skills, and contact sections
-- Custom CSS variables and dark mode toggle
-- Live clock widget adapted from the previous portfolio
-- Assets folder ready for GitHub and Vercel deployment
+- Single-page portfolio: Hero, About, Services, Work, Experience, Education, Skills, Resume, Contact
+- Cream/black design system with pill buttons and a scrolling tools marquee
+- Dark mode toggle, live-region contact form (FormSubmit), and scroll-spy navigation
+- Downloadable resume file and links to GitHub and LinkedIn
 
 ## Structure
 - `index.html`
 - `css/style.css`
 - `js/main.js`
-- `assets/images/`
-
-
-Updated to include sections migrated from the earlier portfolio website: About, Works, Experience, Education, References, and Resume.
+- `assets/images/` — profile photo
+- `assets/files/` — downloadable resume
